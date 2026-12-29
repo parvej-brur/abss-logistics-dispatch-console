@@ -10,8 +10,8 @@ const AdminPage = lazy(() => import('@/pages/AdminPage'))
 
 function PageLoadingFallback() {
   return (
-    <Box sx={{ display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
-      <CircularProgress aria-label="Loading page" />
+    <Box sx={{ display: 'grid', minHeight: '50vh', placeItems: 'center' }}>
+      <CircularProgress aria-label="Loading page" size={28} />
     </Box>
   )
 }
