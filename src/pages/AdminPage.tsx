@@ -9,6 +9,7 @@ import {
   selectShipmentLoadStatus,
   selectShipmentMappingWarning,
 } from "@/features/shipments/shipmentsSlice";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import PendingActionsOutlinedIcon from "@mui/icons-material/PendingActionsOutlined";
@@ -243,6 +244,46 @@ export default function AdminPage() {
       spacing={{ xs: 2.5, lg: 3 }}
       sx={{ p: { xs: 1.5, sm: 2.5 }, borderRadius: 2.5, bgcolor: "#ffffff" }}
     >
+      <Paper
+        component="aside"
+        elevation={0}
+        role="note"
+        sx={{
+          width: "fit-content",
+          maxWidth: "100%",
+          alignSelf: "flex-start",
+          px: { xs: 1.25, sm: 1.5 },
+          py: { xs: 1, sm: 1.15 },
+          display: "flex",
+          alignItems: "flex-start",
+          gap: 1,
+          bgcolor: "#fff6e7",
+          color: "#6d572d",
+          border: "1px solid #f0e2c5",
+          borderRadius: 1.5,
+        }}
+      >
+        <InfoOutlinedIcon
+          aria-hidden="true"
+          sx={{ mt: 0.2, flex: "0 0 auto", color: "#a47c35", fontSize: 18 }}
+        />
+        <Typography
+          sx={{ fontSize: { xs: "0.76rem", sm: "0.82rem" }, lineHeight: 1.5 }}
+        >
+          <Box component="span" sx={{ display: { xs: "block", sm: "inline" } }}>
+            <Box component="span" sx={{ fontWeight: 700 }}>
+              Dispatcher Control Center
+            </Box>
+            <Box component="span" sx={{ mx: 0.75, color: "#a58d62" }}>
+              ·
+            </Box>
+          </Box>
+          <Box component="span" sx={{ display: { xs: "block", sm: "inline" } }}>
+            Assign shipments and monitor last-mile operations.
+          </Box>
+        </Typography>
+      </Paper>
+
       <Box
         component="header"
         sx={{
@@ -273,9 +314,8 @@ export default function AdminPage() {
             sx={{
               mt: 0.7,
               color: "#172f42",
-              fontFamily: 'Georgia, "Times New Roman", serif',
               fontSize: { xs: "2.15rem", sm: "2.8rem" },
-              fontWeight: 500,
+              fontWeight: 680,
               lineHeight: 1.08,
               letterSpacing: "-0.035em",
             }}
