@@ -1,10 +1,11 @@
-function App() {
+import { RouterProvider } from 'react-router'
+import { AppProviders } from '@/app/providers/AppProviders'
+import { router } from '@/app/router/router'
+
+export default function App() {
   return (
-    <main className="starter">
-      <h1>abss-logistics-dispatch-console</h1>
-      <p>React and TypeScript project foundation.</p>
-    </main>
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>
   )
 }
-
-export default App
