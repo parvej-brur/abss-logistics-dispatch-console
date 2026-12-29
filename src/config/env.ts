@@ -8,12 +8,20 @@ function requiredEnv(name: string): string {
   return value.trim()
 }
 
+function optionalEnv(name: string): string | null {
+  const value = import.meta.env[name]?.trim()
+  return value || null
+}
+
 export const env = {
   firebaseApiKey: requiredEnv('VITE_FIREBASE_API_KEY'),
   firebaseAuthDomain: requiredEnv('VITE_FIREBASE_AUTH_DOMAIN'),
   firebaseProjectId: requiredEnv('VITE_FIREBASE_PROJECT_ID'),
   firebaseAppId: requiredEnv('VITE_FIREBASE_APP_ID'),
+  adminUid: requiredEnv('VITE_ADMIN_UID'),
+  driverUid: requiredEnv('VITE_DRIVER_UID'),
   adminEmail: requiredEnv('VITE_ADMIN_EMAIL'),
   driverEmail: requiredEnv('VITE_DRIVER_EMAIL'),
-  driverUid: requiredEnv('VITE_DRIVER_UID'),
+  adminDemoPassword: optionalEnv('VITE_ADMIN_DEMO_PASSWORD'),
+  driverDemoPassword: optionalEnv('VITE_DRIVER_DEMO_PASSWORD'),
 } as const
