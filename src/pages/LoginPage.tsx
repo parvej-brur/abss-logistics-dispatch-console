@@ -8,8 +8,6 @@ import {
   Alert,
   Box,
   Button,
-  Card,
-  CardContent,
   CircularProgress,
   Divider,
   Stack,
@@ -81,24 +79,60 @@ export default function LoginPage() {
     <Box
       sx={{
         display: "grid",
-        minHeight: "min(760px, calc(100vh - 160px))",
+        minHeight: "min(760px, calc(100vh - 150px))",
         placeItems: "center",
         px: { xs: 0, sm: 2 },
         py: { xs: 2, sm: 4 },
       }}
     >
-      <Card
-        variant="outlined"
+      <Box
         sx={{
           width: "100%",
-          maxWidth: 480,
-          borderColor: "#dce7e3",
-          borderRadius: 3,
-          boxShadow: "0 18px 48px rgba(20, 43, 53, 0.07)",
-          bgcolor: "#fff",
+          maxWidth: 1180,
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "minmax(0, 1fr)",
+            md: "minmax(0, 1fr) minmax(0, 0.9fr)",
+          },
+          alignItems: "center",
+          gap: { xs: 0, md: 4, lg: 7 },
         }}
       >
-        <CardContent sx={{ p: { xs: 3, sm: 4.5 } }}>
+        <Box
+          component="aside"
+          aria-label="Delivery operations illustration"
+          sx={{
+            display: { xs: "none", md: "flex" },
+            alignItems: "center",
+            justifyContent: "center",
+            minWidth: 0,
+          }}
+        >
+          <Box
+            component="img"
+            src="/images/login-delivery-illustration.svg"
+            alt="Delivery team coordinating parcels and route operations"
+            sx={{
+              display: "block",
+              width: "100%",
+              maxWidth: 560,
+              height: "auto",
+              objectFit: "contain",
+            }}
+          />
+        </Box>
+        <Box
+          sx={{
+            width: "100%",
+            maxWidth: 500,
+            mx: "auto",
+            px: { xs: 3, sm: 4.5, md: 4, lg: 5 },
+            py: { xs: 3.5, md: 5 },
+            borderRadius: 3,
+            bgcolor: "#ffffff",
+            boxShadow: "0 16px 44px rgba(20, 43, 53, 0.09)",
+          }}
+        >
           <Stack spacing={3}>
             <Box
               sx={{
@@ -236,17 +270,17 @@ export default function LoginPage() {
                           minHeight: 46,
                           justifyContent: "center",
                           px: 1.5,
-                          border: "1px solid #cce8de",
+                          border: "1px solid #cdeade",
                           borderRadius: 1.5,
-                          bgcolor: "#edf7f3",
-                          color: "#126e58",
+                          bgcolor: "#ffffff",
+                          color: "#078268",
                           fontSize: "0.875rem",
                           fontWeight: 650,
                           letterSpacing: "-0.005em",
                           textTransform: "none",
                           boxShadow: "none",
                           whiteSpace: "nowrap",
-                          "&:hover": { bgcolor: "#e1f1eb", boxShadow: "none" },
+                          "&:hover": { bgcolor: "#f3faf7", boxShadow: "none" },
                         }}
                       >
                         Driver demo
@@ -263,17 +297,17 @@ export default function LoginPage() {
                           minHeight: 46,
                           justifyContent: "center",
                           px: 1.5,
-                          border: "1px solid #d7e2ef",
+                          border: "1px solid #dce5eb",
                           borderRadius: 1.5,
-                          bgcolor: "#f0f4f9",
-                          color: "#294d77",
+                          bgcolor: "#ffffff",
+                          color: "#172f42",
                           fontSize: "0.875rem",
                           fontWeight: 650,
                           letterSpacing: "-0.005em",
                           textTransform: "none",
                           boxShadow: "none",
                           whiteSpace: "nowrap",
-                          "&:hover": { bgcolor: "#e7eef7", boxShadow: "none" },
+                          "&:hover": { bgcolor: "#f4f7fa", boxShadow: "none" },
                         }}
                       >
                         Admin demo
@@ -284,8 +318,8 @@ export default function LoginPage() {
               </>
             )}
           </Stack>
-        </CardContent>
-      </Card>
+        </Box>
+      </Box>
     </Box>
   );
 }

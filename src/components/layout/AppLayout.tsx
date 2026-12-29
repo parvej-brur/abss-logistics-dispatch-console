@@ -22,6 +22,8 @@ export function AppLayout() {
   const pathname = useLocation().pathname;
   const isDriverWorkspace = pathname === paths.workspace;
   const isAdminPage = pathname === paths.admin;
+  const isLoginPage = pathname === paths.login;
+  const hasLightHeader = isAdminPage || isLoginPage;
   const [logoutError, setLogoutError] = useState<string | null>(null);
 
   async function handleLogout() {
@@ -41,23 +43,23 @@ export function AppLayout() {
           elevation={0}
           position="static"
           sx={{
-            bgcolor: isAdminPage ? "#fff" : "#142b44",
-            color: isAdminPage ? "#152b35" : "common.white",
-            borderBottom: isAdminPage
+            bgcolor: hasLightHeader ? "#fff" : "#142b44",
+            color: hasLightHeader ? "#152b35" : "common.white",
+            borderBottom: hasLightHeader
               ? "1px solid #e4eae7"
               : "1px solid rgba(255,255,255,0.12)",
           }}
         >
           <Toolbar
             sx={{
-              minHeight: isAdminPage ? { xs: 68, sm: 76 } : 64,
-              width: isAdminPage ? "100%" : undefined,
-              maxWidth: isAdminPage ? 1600 : undefined,
-              mx: isAdminPage ? "auto" : undefined,
-              px: { xs: 2, sm: 3, lg: isAdminPage ? 4 : undefined },
+              minHeight: hasLightHeader ? { xs: 68, sm: 76 } : 64,
+              width: hasLightHeader ? "100%" : undefined,
+              maxWidth: hasLightHeader ? 1600 : undefined,
+              mx: hasLightHeader ? "auto" : undefined,
+              px: { xs: 2, sm: 3, lg: hasLightHeader ? 4 : undefined },
             }}
           >
-            {isAdminPage ? (
+            {hasLightHeader ? (
               <Stack
                 direction="row"
                 spacing={1.25}
@@ -72,41 +74,70 @@ export function AppLayout() {
                     width: { xs: 38, sm: 42 },
                     height: { xs: 38, sm: 42 },
                     flex: "0 0 auto",
+                    borderRadius: 1,
+                    border: isLoginPage ? "1px solid #e4eae7" : undefined,
                   }}
                 />
-                <Stack
-                  direction={{ xs: "column", sm: "row" }}
-                  spacing={{ xs: 0.25, sm: 1.25 }}
-                  sx={{
-                    alignItems: { xs: "flex-start", sm: "center" },
-                    minWidth: 0,
-                  }}
-                >
-                  <Typography
+                {isLoginPage ? (
+                  <Stack spacing={0.1} sx={{ minWidth: 0 }}>
+                    <Typography
+                      sx={{
+                        color: "#172f42",
+                        fontSize: { xs: "1rem", sm: "1.1rem" },
+                        fontWeight: 750,
+                        letterSpacing: "-0.025em",
+                        lineHeight: 1.15,
+                      }}
+                    >
+                      ABSS
+                    </Typography>
+                    <Typography
+                      sx={{
+                        color: "#64746e",
+                        fontSize: { xs: "0.62rem", sm: "0.68rem" },
+                        fontWeight: 700,
+                        letterSpacing: "0.12em",
+                        lineHeight: 1.35,
+                      }}
+                    >
+                      ROUTE DISPATCH
+                    </Typography>
+                  </Stack>
+                ) : (
+                  <Stack
+                    direction={{ xs: "column", sm: "row" }}
+                    spacing={{ xs: 0.25, sm: 1.25 }}
                     sx={{
-                      color: "#172f42",
-                      fontSize: { xs: "0.95rem", sm: "1.2rem" },
-                      fontWeight: 700,
-                      letterSpacing: "-0.025em",
-                      whiteSpace: "nowrap",
+                      alignItems: { xs: "flex-start", sm: "center" },
+                      minWidth: 0,
                     }}
                   >
-                    DispatchFlow Console
-                  </Typography>
-                  <Chip
-                    label="Admin: Dispatch Manager"
-                    size="small"
-                    sx={{
-                      height: 24,
-                      bgcolor: "#eef3f6",
-                      color: "#40566a",
-                      border: "1px solid #dce5eb",
-                      fontSize: "0.68rem",
-                      fontWeight: 600,
-                      "& .MuiChip-label": { px: 1 },
-                    }}
-                  />
-                </Stack>
+                    <Typography
+                      sx={{
+                        color: "#172f42",
+                        fontSize: { xs: "0.95rem", sm: "1.2rem" },
+                        fontWeight: 700,
+                        letterSpacing: "-0.025em",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      DispatchFlow Console
+                    </Typography>
+                    <Chip
+                      label="Admin: Dispatch Manager"
+                      size="small"
+                      sx={{
+                        height: 24,
+                        bgcolor: "#eef3f6",
+                        color: "#40566a",
+                        border: "1px solid #dce5eb",
+                        fontSize: "0.68rem",
+                        fontWeight: 600,
+                        "& .MuiChip-label": { px: 1 },
+                      }}
+                    />
+                  </Stack>
+                )}
               </Stack>
             ) : (
               <>
