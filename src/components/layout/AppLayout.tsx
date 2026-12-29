@@ -21,41 +21,30 @@ export function AppLayout() {
     <Box sx={{ display: 'flex', minHeight: '100vh', flexDirection: 'column' }}>
       <AppBar
         component="header"
-        color="inherit"
         elevation={0}
         position="static"
-        sx={{ borderBottom: 1, borderColor: 'divider' }}
+        sx={{ bgcolor: '#142b44', color: 'common.white', borderBottom: 1, borderColor: 'rgba(255,255,255,0.12)' }}
       >
         <Toolbar sx={{ minHeight: 64, px: { xs: 2, sm: 3 } }}>
           <Box
-            aria-hidden="true"
+            component="img"
+            src="/brand/abss-app-mark.svg"
+            alt="ABSS Route Dispatch"
             sx={{
-              display: 'grid',
-              width: 34,
-              height: 34,
-              mr: 1.5,
-              placeItems: 'center',
-              borderRadius: 1,
-              bgcolor: 'primary.main',
-              color: 'primary.contrastText',
-              fontSize: '0.75rem',
-              fontWeight: 750,
-              letterSpacing: '0.04em',
+              display: { xs: 'block', sm: 'none' },
+              width: 36,
+              height: 36,
             }}
-          >
-            A
-          </Box>
-          <Box>
-            <Typography component="p" variant="subtitle1" sx={{ fontWeight: 700, lineHeight: 1.2 }}>
-              ABSS
-            </Typography>
-            <Typography component="p" variant="caption" color="text.secondary">
-              Logistics dispatch
-            </Typography>
-          </Box>
+          />
+          <Box
+            component="img"
+            src="/brand/abss-header-lockup.svg"
+            alt="ABSS Route Dispatch"
+            sx={{ display: { xs: 'none', sm: 'block' }, width: 190, height: 'auto' }}
+          />
           {authState.status === 'authenticated' && (
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, ml: 'auto' }}>
-              <Typography variant="body2" color="text.secondary" sx={{ display: { xs: 'none', sm: 'block' } }}>
+              <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.76)', display: { xs: 'none', sm: 'block' } }}>
                 {authState.user.email}
               </Typography>
               <Button color="inherit" onClick={handleLogout} size="small">

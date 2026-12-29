@@ -60,9 +60,15 @@ export default function LoginPage() {
       <Card variant="outlined" sx={{ width: '100%', maxWidth: 440 }}>
         <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
           <Stack spacing={2.5}>
-            <Box>
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+              <Box
+                component="img"
+                src="/brand/abss-login-lockup.svg"
+                alt="ABSS Route Dispatch — Logistics and Delivery Console"
+                sx={{ display: 'block', width: 190, maxWidth: '100%', height: 'auto', mb: 2.5, mx: 'auto' }}
+              />
               <Typography component="h1" variant="h1" sx={{ fontSize: '1.75rem' }}>
-                Sign in to dispatch
+                Sign in
               </Typography>
               <Typography color="text.secondary" sx={{ mt: 0.75 }}>
                 Use your ABSS logistics account to continue.
