@@ -3,6 +3,7 @@ import { Box, CircularProgress } from '@mui/material'
 import { createBrowserRouter, Navigate } from 'react-router'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { paths } from '@/app/router/paths'
+import { RequireRole } from '@/features/auth/RequireRole'
 
 const LoginPage = lazy(() => import('@/pages/LoginPage'))
 const WorkspacePage = lazy(() => import('@/pages/WorkspacePage'))
@@ -31,17 +32,21 @@ export const router = createBrowserRouter([
       {
         path: paths.workspace,
         element: (
-          <Suspense fallback={<PageLoadingFallback />}>
-            <WorkspacePage />
-          </Suspense>
+          <RequireRole role="user">
+            <Suspense fallback={<PageLoadingFallback />}>
+              <WorkspacePage />
+            </Suspense>
+          </RequireRole>
         ),
       },
       {
         path: paths.admin,
         element: (
-          <Suspense fallback={<PageLoadingFallback />}>
-            <AdminPage />
-          </Suspense>
+          <RequireRole role="admin">
+            <Suspense fallback={<PageLoadingFallback />}>
+              <AdminPage />
+            </Suspense>
+          </RequireRole>
         ),
       },
       { path: '/', element: <Navigate replace to={paths.login} /> },
