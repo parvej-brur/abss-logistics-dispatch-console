@@ -1,3 +1,5 @@
+import { DriverWorkspace } from "@/features/driver/components/DriverWorkspace";
+
 export default function WorkspacePage() {
-  return <h1>Workspace</h1>
+  return <DriverWorkspace />;
 }
