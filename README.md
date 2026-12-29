@@ -1,43 +1,25 @@
 # ABSS Logistics Dispatch Console
 
-Frontend foundation for a three-route logistics dispatch console. This prompt establishes the app structure and shared infrastructure; operational workflows are planned for the next implementation phase.
+React and TypeScript frontend for the ABSS logistics dispatch assessment. The current implementation includes the shared application shell and Firebase email/password authentication with UID-based Admin and Driver role routing.
 
 ## Stack
 
-- React and TypeScript with Vite
-- Material UI with Emotion
-- Redux Toolkit and React Redux
+- React, TypeScript, and Vite
+- Material UI
 - React Router
-- Firebase Authentication foundation
-- DummyJSON request helper
-- dnd-kit dependencies reserved for dispatch and route interactions
-
-## Structure
-
-```text
-src/
-  app/                 App providers, router, store, and theme
-  components/layout/   Shared route layout
-  config/              Environment validation
-  features/             Auth and shipment domain types and state
-  lib/                  Firebase and DummyJSON clients
-  pages/                Login, workspace, and admin route entry points
-  test/                 Vitest setup
-  main.tsx              Browser entry point
-```
+- Firebase Authentication
+- Redux Toolkit
 
 ## Setup
 
-Use Node.js 20.19+ or 22.13+ and npm. Install dependencies and create a local environment file:
+Use Node.js 20.19+ or 22.13+ and npm.
 
 ```sh
 npm install
-cp .env.example .env
+cp .env.example .env.local
 ```
 
-Fill the Firebase values from your Firebase project and role values from the accounts configured for your assessment. Firebase initialization reports missing values when the service is wired into the app. Do not commit `.env`.
-
-## Environment variables
+Fill `.env.local` with the Firebase web app values and the UIDs of the Admin and Driver Firebase users. This file is ignored by Git.
 
 | Variable | Purpose |
 | --- | --- |
@@ -45,27 +27,39 @@ Fill the Firebase values from your Firebase project and role values from the acc
 | `VITE_FIREBASE_AUTH_DOMAIN` | Firebase Authentication domain |
 | `VITE_FIREBASE_PROJECT_ID` | Firebase project ID |
 | `VITE_FIREBASE_APP_ID` | Firebase web app ID |
-| `VITE_ADMIN_EMAIL` | Configured admin account email |
-| `VITE_DRIVER_EMAIL` | Configured driver account email |
-| `VITE_DRIVER_UID` | Configured driver account UID |
+| `VITE_ADMIN_UID` | UID mapped to the Admin role |
+| `VITE_DRIVER_UID` | UID mapped to the Driver role |
+| `VITE_ADMIN_EMAIL` | Admin demo account email used by the fill helper |
+| `VITE_DRIVER_EMAIL` | Driver demo account email used by the fill helper |
+| `VITE_ADMIN_DEMO_PASSWORD` | Optional Admin demo fill helper password |
+| `VITE_DRIVER_DEMO_PASSWORD` | Optional Driver demo fill helper password |
 
-Demo credentials are not included because none were supplied with the project.
+The password variables are optional. When configured, Vite includes them in the client bundle so the login page can offer a fill helper. Use only disposable assessment demo accounts for that feature. Do not commit `.env.local` or put private Firebase service account credentials in this app.
 
-## Scripts
+## Firebase setup
+
+1. Create a Firebase project and add a Web App.
+2. Enable **Authentication → Sign-in method → Email/Password**.
+3. Create the Admin and Driver demo users and copy their UIDs into `.env.local`.
+4. Add `localhost` to Authentication authorized domains for local testing.
+5. Set the Firebase web app values from the Firebase console in `.env.local`.
+
+The app maps roles by Firebase UID. Email or profile fields cannot grant a role. Client-side route guards are for this assessment and do not replace server-side authorization or Firebase security rules in a production system.
+
+## Routes
+
+- `/login` — email/password sign-in
+- `/admin` — Admin-only route
+- `/workspace` — Driver-only route
+
+The Admin and Driver pages are still placeholders; their dispatch and delivery workflows are planned as later features.
+
+## Commands
 
 ```sh
-npm run dev        # Start the Vite development server
-npm run build      # Typecheck and create a production build
-npm run preview    # Preview the production build
-npm run lint       # Run ESLint
-npm run typecheck  # Run TypeScript project checks
-npm test           # Run Vitest once
+npm run dev
+npm run lint
+npm run typecheck
+npm run build
+npm test
 ```
-
-## Planned features
-
-- Firebase sign-in, role routing, and route guards
-- DummyJSON shipment seeding
-- Admin assignment board and shipment management table
-- Driver delivery workspace, manifests, and route ordering
-- Redux-backed delivery status and priority updates
