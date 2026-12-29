@@ -1,20 +1,21 @@
-import { lazy, Suspense } from 'react'
-import { Box, CircularProgress } from '@mui/material'
-import { createBrowserRouter, Navigate } from 'react-router'
-import { AppLayout } from '@/components/layout/AppLayout'
-import { paths } from '@/app/router/paths'
-import { RequireRole } from '@/features/auth/RequireRole'
+import { paths } from "@/app/router/paths";
+import { AppLayout } from "@/components/layout/AppLayout";
+import { RequireRole } from "@/features/auth/RequireRole";
+import { DriverWorkspacePageSkeleton } from "@/features/driver/components/DriverWorkspaceSkeleton";
+import { Box, CircularProgress } from "@mui/material";
+import { lazy, Suspense } from "react";
+import { createBrowserRouter, Navigate } from "react-router";
 
-const LoginPage = lazy(() => import('@/pages/LoginPage'))
-const WorkspacePage = lazy(() => import('@/pages/WorkspacePage'))
-const AdminPage = lazy(() => import('@/pages/AdminPage'))
+const LoginPage = lazy(() => import("@/pages/LoginPage"));
+const WorkspacePage = lazy(() => import("@/pages/WorkspacePage"));
+const AdminPage = lazy(() => import("@/pages/AdminPage"));
 
 function PageLoadingFallback() {
   return (
-    <Box sx={{ display: 'grid', minHeight: '50vh', placeItems: 'center' }}>
+    <Box sx={{ display: "grid", minHeight: "50vh", placeItems: "center" }}>
       <CircularProgress aria-label="Loading page" size={28} />
     </Box>
-  )
+  );
 }
 
 export const router = createBrowserRouter([
@@ -33,7 +34,7 @@ export const router = createBrowserRouter([
         path: paths.workspace,
         element: (
           <RequireRole role="user">
-            <Suspense fallback={<PageLoadingFallback />}>
+            <Suspense fallback={<DriverWorkspacePageSkeleton />}>
               <WorkspacePage />
             </Suspense>
           </RequireRole>
@@ -49,8 +50,8 @@ export const router = createBrowserRouter([
           </RequireRole>
         ),
       },
-      { path: '/', element: <Navigate replace to={paths.login} /> },
-      { path: '*', element: <Navigate replace to={paths.login} /> },
+      { path: "/", element: <Navigate replace to={paths.login} /> },
+      { path: "*", element: <Navigate replace to={paths.login} /> },
     ],
   },
-])
+]);

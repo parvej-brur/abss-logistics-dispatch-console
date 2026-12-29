@@ -230,7 +230,17 @@ function DriverQueue({ shipments }: { shipments: Shipment[] }) {
         <Stack
           component="ul"
           spacing={0.75}
-          sx={{ p: 0, m: 0, listStyle: "none" }}
+          aria-label="Active driver stops"
+          tabIndex={0}
+          sx={{
+            p: 0,
+            pr: 0.5,
+            m: 0,
+            listStyle: "none",
+            maxHeight: 340,
+            overflowY: "auto",
+            overscrollBehavior: "contain",
+          }}
         >
           {shipments.map((shipment, index) => (
             <Paper
@@ -339,41 +349,31 @@ export function DispatchBoard({
               sx={{
                 alignItems: "center",
                 justifyContent: "space-between",
+                gap: 1.5,
                 mb: 1.75,
               }}
             >
-              <Box>
-                <Typography
-                  variant="overline"
-                  sx={{
-                    color: "#946c35",
-                    letterSpacing: "0.12em",
-                    fontWeight: 700,
-                    lineHeight: 1.3,
-                  }}
-                >
-                  01 / UNASSIGNED POOL
-                </Typography>
-                <Typography
-                  component="h2"
-                  variant="h2"
-                  sx={{
-                    mt: 0.35,
-                    fontFamily: 'Georgia, "Times New Roman", serif',
-                    fontSize: "1.45rem",
-                    fontWeight: 500,
-                    color: "#233a36",
-                  }}
-                >
-                  Ready for dispatch
-                </Typography>
-              </Box>
-              <Box sx={{ minWidth: 48, textAlign: "right" }}>
+              <Typography
+                component="h2"
+                variant="h2"
+                sx={{
+                  minWidth: 0,
+                  fontSize: { xs: "1.3rem", sm: "1.45rem" },
+                  fontWeight: 650,
+                  color: "#233a36",
+                }}
+              >
+                Unassigned shipments pool
+              </Typography>
+              <Stack
+                direction="row"
+                spacing={0.6}
+                sx={{ flex: "0 0 auto", alignItems: "baseline" }}
+              >
                 <Typography
                   sx={{
-                    fontFamily: "inherit",
                     color: "#a36824",
-                    fontSize: "1.8rem",
+                    fontSize: "1.55rem",
                     fontWeight: 600,
                     lineHeight: 1,
                     fontVariantNumeric: "tabular-nums",
@@ -381,10 +381,13 @@ export function DispatchBoard({
                 >
                   {unassignedShipments.length}
                 </Typography>
-                <Typography variant="caption" sx={{ color: "#7a756b" }}>
-                  shipments
+                <Typography
+                  variant="caption"
+                  sx={{ color: "#7a756b", whiteSpace: "nowrap" }}
+                >
+                  {unassignedShipments.length === 1 ? "shipment" : "shipments"}
                 </Typography>
-              </Box>
+              </Stack>
             </Stack>
             {unassignedShipments.length === 0 ? (
               <Stack
@@ -437,41 +440,31 @@ export function DispatchBoard({
               sx={{
                 alignItems: "center",
                 justifyContent: "space-between",
+                gap: 1.5,
                 mb: 1.75,
               }}
             >
-              <Box>
-                <Typography
-                  variant="overline"
-                  sx={{
-                    color: "#54725f",
-                    letterSpacing: "0.12em",
-                    fontWeight: 700,
-                    lineHeight: 1.3,
-                  }}
-                >
-                  02 / DRIVER ROUTE
-                </Typography>
-                <Typography
-                  component="h2"
-                  variant="h2"
-                  sx={{
-                    mt: 0.35,
-                    fontFamily: 'Georgia, "Times New Roman", serif',
-                    fontSize: "1.45rem",
-                    fontWeight: 500,
-                    color: "#233a36",
-                  }}
-                >
-                  Active sequence
-                </Typography>
-              </Box>
-              <Box sx={{ minWidth: 48, textAlign: "right" }}>
+              <Typography
+                component="h2"
+                variant="h2"
+                sx={{
+                  minWidth: 0,
+                  fontSize: { xs: "1.3rem", sm: "1.45rem" },
+                  fontWeight: 650,
+                  color: "#233a36",
+                }}
+              >
+                Active driver queue
+              </Typography>
+              <Stack
+                direction="row"
+                spacing={0.6}
+                sx={{ flex: "0 0 auto", alignItems: "baseline" }}
+              >
                 <Typography
                   sx={{
-                    fontFamily: "inherit",
                     color: "#416454",
-                    fontSize: "1.8rem",
+                    fontSize: "1.55rem",
                     fontWeight: 600,
                     lineHeight: 1,
                     fontVariantNumeric: "tabular-nums",
@@ -479,10 +472,13 @@ export function DispatchBoard({
                 >
                   {driverShipments.length}
                 </Typography>
-                <Typography variant="caption" sx={{ color: "#6d786e" }}>
-                  stops
+                <Typography
+                  variant="caption"
+                  sx={{ color: "#6d786e", whiteSpace: "nowrap" }}
+                >
+                  {driverShipments.length === 1 ? "stop" : "stops"}
                 </Typography>
-              </Box>
+              </Stack>
             </Stack>
             <DriverQueue shipments={driverShipments} />
           </Paper>
