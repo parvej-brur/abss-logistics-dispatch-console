@@ -1,6 +1,6 @@
 # ABSS Logistics Dispatch Console
 
-React and TypeScript frontend for the ABSS logistics dispatch assessment. The current implementation includes the shared application shell and Firebase email/password authentication with UID-based Admin and Driver role routing.
+React and TypeScript frontend for the ABSS logistics dispatch assessment. The current implementation includes the shared application shell, Firebase email/password authentication with UID-based role routing, and Redux Toolkit shipment hydration from DummyJSON.
 
 ## Stack
 
@@ -45,6 +45,10 @@ The password variables are optional. When configured, Vite includes them in the 
 5. Set the Firebase web app values from the Firebase console in `.env.local`.
 
 The app maps roles by Firebase UID. Email or profile fields cannot grant a role. Client-side route guards are for this assessment and do not replace server-side authorization or Firebase security rules in a production system.
+
+## Shipment data
+
+After Firebase identifies an allowed user, the app fetches `users?limit=25` and `carts?limit=20` from DummyJSON in parallel. Each cart is joined to a recipient by `cart.userId` and `user.id`. The Redux Toolkit entity adapter stores the mapped shipments and exposes loading, error, and relationship-warning state. Three seed shipments are assigned to the configured Driver account so the route workflow has sample stops; the remaining records start unassigned. Changes to assignment, status, priority, and route order are kept in Redux for the current app session.
 
 ## Routes
 
