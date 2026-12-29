@@ -19,7 +19,6 @@ import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
 import PersonRoundedIcon from "@mui/icons-material/PersonRounded";
-import TwoWheelerRoundedIcon from "@mui/icons-material/TwoWheelerRounded";
 import {
   Alert,
   Avatar,
@@ -107,19 +106,17 @@ export function DriverWorkspace() {
           }}
         >
           <Box
+            component="img"
+            src="/brand/abss-app-mark.svg"
+            alt="ABSS Route Dispatch"
             sx={{
               width: 48,
               height: 48,
               flex: "0 0 auto",
-              display: "grid",
-              placeItems: "center",
               borderRadius: 1.5,
-              bgcolor: "#0b7168",
-              color: "#eafff7",
+              boxShadow: "0 2px 8px rgba(0,0,0,0.12)",
             }}
-          >
-            <TwoWheelerRoundedIcon sx={{ fontSize: 32 }} />
-          </Box>
+          />
           <Box sx={{ minWidth: 0 }}>
             <Typography
               sx={{
