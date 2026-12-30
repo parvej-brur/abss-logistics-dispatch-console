@@ -195,24 +195,48 @@ After authentication, the route guard redirects a user who opens the other roleâ
 
 ## Getting started
 
-**Prerequisites:** Node.js `^20.19.0` or `>=22.12.0`, npm, a Firebase project, and one Firebase Authentication account for each role.
+### Prerequisites
+
+| Requirement | Version / Setup |
+| --- | --- |
+| Node.js | `^20.19.0` or `>=22.12.0` |
+| npm | Included with Node.js |
+| Firebase | A project with Email/Password authentication enabled |
+| Demo accounts | One Firebase account for the Admin role and one for the Driver role |
+
+### 1. Clone and install
 
 ```bash
 git clone https://github.com/parvej-brur/abss-logistics-dispatch-console.git
 cd abss-logistics-dispatch-console
 npm install
+```
+
+### 2. Create the local environment file
+
+```bash
 cp .env.example .env.local
 ```
 
-Before opening the app, fill `.env.local` with the Firebase Web App settings, the Admin and Driver UIDs, and both account email addresses. Enable **Email/Password** in Firebase Authentication and add `localhost` to the authorized domains. The UID values determine workspace access; the email addresses are used to prefill the demo buttons. The demo passwords are optional, and leaving them blank disables those shortcuts. The expected setting names are listed in `.env.example`.
+Fill `.env.local` using the setting names in `.env.example`. Enable **Email/Password** authentication in Firebase and add `localhost` to the authorized domains. The UID values determine workspace access, while the email addresses prefill the demo login buttons. Demo passwords are optional: leaving a password variable blank disables the corresponding one-click demo shortcut.
 
-Keep `.env.local` on your machine; it is ignored by Git. Vite makes `VITE_` values available to browser code, so do not put private server credentials in this file.
+> [!NOTE]
+> `.env.local` is ignored by Git and should remain on your machine. Vite exposes `VITE_` variables to browser code, so never store private server credentials or service-account secrets in this file.
 
-Start the development server and open [http://localhost:5173](http://localhost:5173):
+### Demo accounts
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin / Dispatch Manager | `admin@abss-demo.com` | `AdminDemo@2026` |
+| Normal User / Driver | `driver@abss-demo.com` | `DriverDemo@2026` |
+
+### 3. Start the application
 
 ```bash
 npm run dev
 ```
+
+Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ### Available scripts
 
