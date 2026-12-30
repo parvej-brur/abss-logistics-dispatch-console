@@ -211,6 +211,8 @@ npm install
 
 ### 2. Create the local environment file
 
+Create a local environment file from the Firebase configuration template provided in [.env.example](.env.example):
+
 ```bash
 cp .env.example .env.local
 ```
