@@ -41,11 +41,8 @@ An operations console with role-based Admin dispatch and Driver route workflows.
 - [Project structure](#project-structure)
 - [Architecture](#architecture)
 - [API and data fetching](#api-and-data-fetching)
-- [Project status and scope](#project-status-and-scope)
 - [State management](#state-management)
 - [Performance decisions](#performance-decisions)
-- [Loading, error and empty states](#loading-error-and-empty-states)
-- [Accessibility and responsive design](#accessibility-and-responsive-design)
 - [Author](#author)
 
 </details>
@@ -338,18 +335,6 @@ The async thunk stores loading, success, and failure status in Redux. Assignment
 
 <p align="right"><a href="#top">Back to top</a></p>
 
----
-
-## Project status and scope
-
-This repository implements the client-side assessment workflow with Firebase sign-in and DummyJSON demonstration shipments. Firebase authenticates accounts, while the configured UID mapping assigns the Admin and Driver roles in the browser. Frontend route guards alone do not secure production operations; production authorization and shipment mutations would need enforcement by a trusted backend.
-
-Shipment assignment, route order, delivery status, and failure notes are held in the Redux store for the current session. Refreshing the page reloads the seed data and clears those workflow changes. The repository includes focused Vitest coverage for role mapping, shipment mapping, and shipment reducer behavior.
-
-<p align="right"><a href="#top">Back to top</a></p>
-
----
-
 ## State management
 
 - **Authentication:** Firebase’s auth observer supplies the signed-in user; a configured UID mapping identifies the Admin or Driver role.
@@ -371,28 +356,6 @@ Shipment assignment, route order, delivery status, and failure notes are held in
 These are implementation choices; the project does not claim measured performance benchmarks.
 
 <p align="right"><a href="#top">Back to top</a></p>
-
----
-
-## Loading, error and empty states
-
-- The Admin and Driver workspaces show layout-matched skeletons while shipment data is loading.
-- A failed seed request exposes an error and retry action.
-- The Admin register distinguishes an empty dataset from filters with no matches and offers a filter reset for the latter.
-- The Admin and Driver surfaces show a warning when a cart could not be joined to a user record.
-- Driver delivery actions provide an on-screen notice, and a failed delivery requires a note before it is recorded.
-
-<p align="right"><a href="#top">Back to top</a></p>
-
----
-
-## Accessibility and responsive design
-
-Material UI layouts use responsive breakpoints for the Admin register and Driver workspace. The shipment search and filter controls have labels, icon-only actions include accessible names, and the sortable lists support keyboard interaction through dnd-kit’s keyboard sensor. Components use section headings and list semantics to keep the operational content navigable.
-
-<p align="right"><a href="#top">Back to top</a></p>
-
----
 
 ## Author
 
